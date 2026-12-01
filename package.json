@@ -1,0 +1,35 @@
+{
+    "name": "farmfrenzy2-support",
+    "displayName": "Game: Farm Frenzy 2",
+    "version": "1.0.0",
+    "description": "Support for Farm Frenzy 2",
+    "author": "lobivan11",
+    "gameId": 9029,
+    "gameart": "assets/gameart.jpg",
+    "private": true,
+    "devDependencies": {
+        "@rollup/plugin-typescript": "^12.3.0",
+        "@types/bluebird": "3.5.20",
+        "@types/node": "^26.6.5",
+        "fflate": "^0.8.3",
+        "rollup": "^4.64.5",
+        "tslib": "^2.8.1",
+        "typescript": "^6.0.3",
+        "vortex-api": "git+https://github.com/Nexus-Mods/vortex-api.git"
+    },
+    "scripts": {
+        "clean": "node -e \"require('fs').rmSync('.pack', { recursive: true, force: true })\"",
+        "prebuild": "npm run clean",
+        "typecheck": "tsc --noEmit -p tsconfig.json",
+        "build": "rollup -c rollup.config.mjs && node .vscode/build/populate-pack.mjs",
+        "watch": "rollup -c rollup.config.mjs --watch",
+        "package": "npm run typecheck && npm run build && node .vscode/build/package-zip.mjs",
+        "deploy": "node .vscode/build/deploy-to-vortex.mjs",
+        "debug": "npm run build && npm run deploy && node .vscode/build/start-vortex.mjs",
+        "install-deps": "npm install --ignore-scripts",
+        "install-vortex-api": "npm install --ignore-scripts --save-dev git+https://github.com/Nexus-Mods/vortex-api.git"
+    },
+    "vortex": {
+        "engine": "other"
+    }
+}
