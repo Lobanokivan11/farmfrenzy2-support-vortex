@@ -1,0 +1,51 @@
+name: Build and Publish Vortex Extension
+
+on:
+  push:
+    branches: main
+  pull_request:
+    branches: main
+  workflow_dispatch:
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and package extension
+        run: npm run package
+
+      - name: Generate date version and find archive
+        id: meta
+        run: |
+          VERSION=$(date -u +'%Y.%-m.%-d%H%M')
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "Generated version: $VERSION"
+          ARCHIVE=$(find dist -maxdepth 2 -type f \( -name "*.zip" -o -name "*.7z" \) | head -n 1)
+          echo "archive=$ARCHIVE" >> $GITHUB_OUTPUT
+          echo "Found archive: $ARCHIVE"
+
+      - name: Upload to Nexus Mods
+        uses: Nexus-Mods/upload-action@v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ secrets.NEXUSMODS_FILE_ID }}
+          mod_id: ${{ secrets.NEXUSMODS_MOD_ID }}
+          filename: ${{ steps.meta.outputs.archive }}
+          version: ${{ steps.meta.outputs.version }}
+          category: main
+          archive_existing_version: true
+          update_mod_version: true
+          primary_mod_manager_download: true
