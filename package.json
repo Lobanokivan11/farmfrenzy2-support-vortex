@@ -7,15 +7,21 @@
     "gameId": 9029,
     "gameart": "assets/gameart.jpg",
     "private": true,
+    "overrides": {
+        "react": "18.3.1",
+        "react-dom": "18.3.1"
+    },
     "devDependencies": {
         "@rollup/plugin-typescript": "^12.3.0",
         "@types/bluebird": "3.5.20",
         "@types/node": "^26.6.5",
         "fflate": "^0.8.3",
         "rollup": "^4.64.5",
+        "react": "18.3.1",
+        "react-dom": "18.3.1",
         "tslib": "^2.8.1",
         "typescript": "^6.0.3",
-        "vortex-api": "git+https://github.com/Nexus-Mods/vortex-api.git"
+        "vortex-api": "npm:@nexusmods/vortex-api@^2.2.0"
     },
     "scripts": {
         "clean": "node -e \"require('fs').rmSync('.pack', { recursive: true, force: true })\"",
@@ -27,7 +33,7 @@
         "deploy": "node .vscode/build/deploy-to-vortex.mjs",
         "debug": "npm run build && npm run deploy && node .vscode/build/start-vortex.mjs",
         "install-deps": "npm install --ignore-scripts",
-        "install-vortex-api": "npm install --ignore-scripts --save-dev git+https://github.com/Nexus-Mods/vortex-api.git"
+        "install-vortex-api": "npm install --ignore-scripts --save-dev npm:@nexusmods/vortex-api@^2.2.0"
     },
     "vortex": {
         "engine": "other"
