@@ -12,6 +12,7 @@
         "@rollup/plugin-typescript": "^12.3.0",
         "@types/bluebird": "3.5.20",
         "@types/node": "^26.6.5",
+        "nan": "^2.18.0",
         "exe-version": "git+https://github.com/Nexus-Mods/node-exe-version.git",
         "fflate": "^0.8.3",
         "icon-extract": "git+https://github.com/Nexus-Mods/node-icon-extract.git",
