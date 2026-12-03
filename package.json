@@ -8,14 +8,23 @@
     "gameart": "assets/gameart.jpg",
     "private": true,
     "devDependencies": {
+        "@nexusmods/nexus-api": "git+https://github.com/Nexus-Mods/node-nexus-api.git",
         "@rollup/plugin-typescript": "^12.3.0",
         "@types/bluebird": "3.5.20",
         "@types/node": "^26.6.5",
+        "exe-version": "git+https://github.com/Nexus-Mods/node-exe-version.git",
         "fflate": "^0.8.3",
+        "icon-extract": "git+https://github.com/Nexus-Mods/node-icon-extract.git",
+        "node-7z": "git+https://github.com/Nexus-Mods/node-7z.git",
+        "permissions": "git+https://github.com/Nexus-Mods/node-permissions.git",
         "rollup": "^4.64.5",
         "tslib": "^2.8.1",
+        "turbowalk": "git+https://github.com/Nexus-Mods/node-turbowalk.git",
         "typescript": "^6.0.3",
-        "vortex-api": "git+https://github.com/Nexus-Mods/vortex-api.git"
+        "vortex-api": "git+https://github.com/Nexus-Mods/vortex-api.git",
+        "vortex-parse-ini": "git+https://github.com/Nexus-Mods/vortex-parse-ini.git",
+        "wholocks": "git+https://github.com/Nexus-Mods/node-wholocks.git",
+        "winapi-bindings": "git+https://github.com/Nexus-Mods/node-winapi-bindings.git"
     },
     "scripts": {
         "clean": "node -e \"require('fs').rmSync('.pack', { recursive: true, force: true })\"",
@@ -30,6 +39,17 @@
         "install-vortex-api": "npm install --ignore-scripts --save-dev git+https://github.com/Nexus-Mods/vortex-api.git"
     },
     "vortex": {
-        "engine": "other"
+        "engine": "other",
+        "externals": [
+            "@nexusmods/nexus-api",
+            "node-7z",
+            "winapi-bindings",
+            "vortex-parse-ini",
+            "turbowalk",
+            "exe-version",
+            "icon-extract",
+            "permissions",
+            "wholocks"
+        ]
     }
 }
